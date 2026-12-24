@@ -1,8 +1,29 @@
-# RuleLens · Policy Impact Review
+# RuleLens · Policy Change Simulator
 
 Design proposal • Nebius AI Builder Hackathon • 2026-12-24
 
-Which open requests need a second look when a policy changes? RuleLens connects an amended clause to individual workflow steps and explains the difference to a reviewer.
+Before changing a policy, compare alternative drafts on the same purchases. Trace every changed decision back to a clause, estimate reviewer workload and flag conflicting rules before rollout.
+
+## 개정 전에 비교할 세 가지 선택지
+
+구매팀이 2차 결재 기준을 낮추면 검토가 얼마나 늘어날까? 같은 거래 묶음에 현행 규정과 복수 개정안을 각각 적용한다. 과거 거래는 영향 추정에만 쓰고, 미결 건은 별도 검토 목록으로 보낸다. 원본과 실제 승인 상태는 바꾸지 않는다.
+
+예시 금액은 499,999원, 500,000원, 750,000원, 1,000,000원이다. 모두 기준액 이상이면 2차 결재가 필요하다고 가정한다. 아래 값은 시험용 기대치다.
+
+| 기준액 | 2차 결재 대상 | 현행 대비 추가 대상 | 건당 5분 가정 시 추가 시간 |
+|---|---:|---:|---:|
+| 현행 100만 원 | 1건 | 0건 | 0분 |
+| 대안 A 75만 원 | 2건 | 1건 | 5분 |
+| 대안 B 50만 원 | 3건 | 2건 | 10분 |
+
+담당자는 표의 숫자를 눌러 해당 거래와 근거 조항을 확인한다. 예를 들어 50만 원 거래는 대안 B에서만 새로 포함된다. 검토 시간 가정은 수정할 수 있고 실측값과 구별한다.
+
+### 추가 설계와 인수 기준
+
+- REQ-N5 · 각 대안에 REQ-N1~N4를 반복 적용한다. Nebius Token Factory가 변경 조항을 구조화하고 검토자가 근거를 확인한다. 검증된 조건은 거래마다 모델을 다시 호출하지 않고 일괄 계산한다. 동일 입력과 확정 규칙으로 재실행한 결과는 같아야 한다.
+- REQ-N6 · 적용 기간과 대상이 겹치면서 서로 다른 결론을 내리는 조항은 양쪽 원문과 함께 보류한다. 불확실한 건은 별도 집계하고 비교 가능한 동일 집합에서 추가·제외 건수를 각각 산출한다. 한 건이 여러 조항에 걸려도 거래별로 한 번만 센다.
+- REQ-N7 · 입력 버전, 적용 기준일, 가정, 규칙 버전, 변경 사유와 거래별 결과를 보고서에 담는다. 검토 중 입력이 바뀌면 이전 승인을 재사용하지 않는다. SOVIA에는 검토 결과만 전달하고 실행 권한은 주지 않는다.
+- REQ-N8 · 합성 거래 1천·1만·10만 건으로 확장 시험을 계획한다. 정답과의 일치율, 보류 건수, 모델 호출 수, 추출 시간, 재계산 시간, 실제 비용을 분리 기록한다. 측정 전 수치나 비용은 미확인으로 둔다. 실데이터 전송과 유료 실행은 별도 승인 대상이다.
 
 ## Demonstration
 
@@ -16,8 +37,8 @@ flowchart TD
   B --> C[Token Factory extraction]
   C --> D{Evidence valid?}
   D -->|No| E[Manual review]
-  D -->|Yes| F[Replay pending requests]
-  F --> G[Show changed decisions]
+  D -->|Yes| F[Replay each scenario]
+  F --> G[Compare workload and exceptions]
   G --> H[Review procedure draft]
 ```
 
