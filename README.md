@@ -25,6 +25,12 @@ Before changing a policy, compare alternative drafts on the same purchases. Trac
 - REQ-N7 · 입력 버전, 적용 기준일, 가정, 규칙 버전, 변경 사유와 거래별 결과를 보고서에 담는다. 검토 중 입력이 바뀌면 이전 승인을 재사용하지 않는다. SOVIA에는 검토 결과만 전달하고 실행 권한은 주지 않는다.
 - REQ-N8 · 합성 거래 1천·1만·10만 건으로 확장 시험을 계획한다. 정답과의 일치율, 보류 건수, 모델 호출 수, 추출 시간, 재계산 시간, 실제 비용을 분리 기록한다. 측정 전 수치나 비용은 미확인으로 둔다. 실데이터 전송과 유료 실행은 별도 승인 대상이다.
 
+### ORBIT · 실행 흐름과 비용 (REQ-N8)
+
+RuleLens 결과 아래에 작은 읽기 전용 패널을 둔다. 실행 ID별로 조항 추출 → 규칙 검토 → 거래 재계산 → 보고서 생성 단계를 표시한다. 지연이나 실패가 발생한 단계와 소요 시간, 모델 호출 수, 토큰 사용량을 확인할 수 있다. 비용은 실제 청구액과 추정액을 구분하고 근거가 없으면 미확인으로 표시한다.
+
+RuleLens가 규정 비교와 시뮬레이션을 맡는다. 패널은 로컬 실행 기록을 읽으며 외부 ORBIT 연결은 선택 사항이다. 원문, 거래 내역, 키는 전송하지 않는다. 연결을 끈 상태에서도 같은 입력과 확정 규칙으로 동일한 비교 결과와 보고서를 얻어야 한다.
+
 ## Demonstration
 
 A fictional purchasing team lowers its second-approval threshold from KRW 1,000,000 to KRW 500,000 inclusive. Compare three pending purchases. KRW 499,999 still needs one approval, KRW 500,000 newly needs two and KRW 1,000,000 already required two. Only the middle request should enter the change queue.
