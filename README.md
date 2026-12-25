@@ -1,5 +1,15 @@
 # RuleLens · Policy Change Simulator
 
+## 확정 구성 · 2026-12-25
+
+결재 기준 100만·75만·50만 원을 같은 거래에 적용해 추가 검토 건과 근거 조항을 보여준다.
+
+**검증 설계** — QE는 시행일과 금액 경계, 상충 조항을 확인한다. ML은 검토 소요 시간만 추정한다. ORBIT은 실행 기록과 비용을 관찰한다.
+
+**다음 검증** — Token Factory의 조항 추출을 원문과 대조한다. 시간 추정은 건당 5분 가정 및 업무별 중앙값과 이후 기간에서 비교한다.
+
+[Portfolio](https://github.com/hibi89/hackathon-command-center-2026/blob/main/projects/SOVIA.md) · [ML protocol](https://github.com/hibi89/IL-LABS-SOVIA/blob/main/docs/ML-ANALYSIS.md)
+
 Design proposal • Nebius AI Builder Hackathon • 2026-12-24
 
 Before changing a policy, compare alternative drafts on the same purchases. Trace every changed decision back to a clause, estimate reviewer workload and flag conflicting rules before rollout.
